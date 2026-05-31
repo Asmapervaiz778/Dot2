@@ -1514,6 +1514,42 @@ const Dashboard = ({ onNavigate = () => {} }) => {
           .modal {
             width: 95%;
           }
+
+          .dashboard-content {
+            padding: 12px;
+          }
+
+          .create-task-form {
+            flex-direction: column;
+          }
+
+          .panel-header {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .stats-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+          }
+
+          .stat-card {
+            padding: 16px;
+          }
+
+          .stat-value {
+            font-size: 22px;
+          }
+
+          .user-name {
+            font-size: 20px;
+          }
+
+          .quick-actions-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
         }
       `}</style>
     </div>

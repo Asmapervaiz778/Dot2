@@ -99,7 +99,7 @@ const Sidebar = ({ activePage, onNavigate, isOpen, onClose }) => {
               return (
                 <button
                   key={item.key}
-                  onClick={() => onNavigate(item.key)}
+                  onClick={() => { onNavigate(item.key); onClose?.(); }}
                   style={{
                     display: "flex",
                     alignItems: "center",

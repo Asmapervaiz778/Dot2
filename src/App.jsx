@@ -22,7 +22,7 @@ import Footer from "./components/layout/Footer";
 const SIDEBAR_WIDTH = 280;
 
 function App() {
-  const { user, loading, role } = useAuth();
+  const { user, loading, role, signOut } = useAuth();
 
   // PAGE STATE
   const [currentPage, setCurrentPage] = useState("home");
@@ -93,6 +93,15 @@ function App() {
   // =========================
   return (
     <div style={styles.dashboardLayout}>
+      <style>{`
+        @media (max-width: 1024px) {
+          .app-main-area {
+            margin-left: 0 !important;
+            width: 100% !important;
+          }
+        }
+      `}</style>
+
       {/* SIDEBAR */}
       <Sidebar
         activePage={currentPage}
@@ -102,7 +111,7 @@ function App() {
       />
 
       {/* MAIN AREA */}
-      <main style={styles.mainArea}>
+      <main className="app-main-area" style={styles.mainArea}>
         {/* NAVBAR */}
         <Navbar
           user={user}
@@ -110,6 +119,7 @@ function App() {
           onNavigate={setCurrentPage}
           onMenuClick={() => setSidebarOpen(!sidebarOpen)}
           onProfileClick={() => setCurrentPage("profile")}
+          onLogout={signOut}
         />
 
         {/* CONTENT */}
@@ -189,6 +199,7 @@ const styles = {
     width: `calc(100% - ${SIDEBAR_WIDTH}px)`,
     display: "flex",
     flexDirection: "column",
+    minWidth: 0,
   },
 
   content: {
