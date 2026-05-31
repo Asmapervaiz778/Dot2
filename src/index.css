@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: clamp(14px, 2vw, 18px)/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Laptop (>1024px) */
+@media (min-width: 1025px) {
+  :root {
+    font-size: 18px;
+  }
+}
+
+/* Tablet (640px - 1024px) */
+@media (max-width: 1024px) {
+  :root {
+    font-size: 16px;
+  }
+}
+
+/* Mobile (<640px) */
+@media (max-width: 640px) {
+  :root {
+    font-size: 14px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Neutral shell — avoids a purple/lavender fringe at the viewport edge */
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 45%, #e2e8f0 100%);
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  text-align: center;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(28px, 8vw, 56px);
+  letter-spacing: -1.68px;
+  margin: clamp(16px, 4vw, 32px) 0;
+}
+
+h2 {
+  font-size: clamp(20px, 5vw, 24px);
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: clamp(18px, 4vw, 22px);
+  margin: 0;
+}
+
+h4 {
+  font-size: clamp(16px, 3vw, 20px);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: clamp(12px, 2vw, 15px);
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+/* Responsive Images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Responsive Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(12px, 2vw, 14px);
+}
+
+table th,
+table td {
+  padding: clamp(8px, 2vw, 12px);
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Responsive Button */
+button {
+  font-family: inherit;
+  font-size: clamp(13px, 2vw, 15px);
+}
+
+/* Responsive Input */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: clamp(13px, 2vw, 15px);
+}
+
+/* Responsive Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5vw, 40px);
+}
+
+/* Responsive Grid */
+.grid {
+  display: grid;
+  gap: clamp(16px, 3vw, 24px);
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text);
+}
+
+/* Mobile Menu Toggle Button */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  padding: 8px;
+  color: #333;
+}
+
+@media (max-width: 1024px) {
+  .menu-toggle {
+    display: block !important;
+  }
+
+  /* Center nav links — must live in CSS; React inline style cannot use @media */
+  .nav-links {
+    display: none !important;
+  }
+
+  #root {
+    border-inline: none;
+  }
+}
